@@ -21,7 +21,7 @@ attributeId:
 
 ## DURABILITY_SAVE
 ### Description
-The DURABILITY_SAVE attribute allows players to have a chance to negate damage to any tools of the specified types. Tools affected are whitelisted with the _targets_ property in the attribute definition, and the chance of the attribute activating can be configured to scale with level using the _chance_ property.
+The DURABILITY_SAVE attribute allows players to have a chance to negate damage to any tools of the specified types. Tools affected are whitelisted with the _targets_ property in the attribute definition, and the chance of the attribute activating can be configured to scale with level using the _chance_ property. This attribute rewards **25%** of regular profession experience when activated, and provides no economy rewards.
 ### Definition Format
 ```YAML
 attributeId:
