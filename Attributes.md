@@ -2,7 +2,7 @@
 Attributes are modifiers for different gameplay mechanics which are associated with professions. They have optional Vault-based economy integration, allowing you to reward players with in-game currency for engaging with their chosen profession, and can have gameplay impacts ranging from increasing drop yields from blocks or mobs, to providing experience for completing certain crafting recipes.
 
 # Available Attributes
-The following attributes are currently available in the plugin, as of the latest version. All attributes support the `levelThreshold` property to prevent the attribute from activating until the user has reached the specified profession level.
+The following attributes are currently available in the plugin, as of the latest version. All attributes support the `levelThreshold` property to prevent the attribute from activating until the user has reached the specified profession level. Additionally, the `paymentModifier` and `experienceModifier` properties are supported by all attributes and will affect the amount of profession experience and economic rewards (if enabled) the player will receive.
 ## BONUS_BLOCK_DROPS
 ### Description
 The BONUS_BLOCK_DROPS attribute allows you to provide players with increases to the drop yields from broken blocks. The blocks affected can be whitelisted using the `targets` field when defining the attribute, and the number of drops and the chance that they'll trigger can be modified using the `chance` and `amount` modifiers.
@@ -83,6 +83,23 @@ attributeId:
   amount: 1 * (1 + ({level} * 0.06))
   levelThreshold: 0
   type: BONUS_FISHING_DROPS
+```
+
+## ANIMAL_BREED_BONUS
+### Description
+This attribute allows you to provide players with the chance to have breeding interactions to yield more than one offspring. The chance of this attribute activating is controlled using the `chance` property, the `amount` property determines the number of **extra** offspring to spawn when the breeding is successful (rounded **up**), and the `targets` property allows you to specify which animals should be affected by this attribute.
+### Definition Format
+```YAML
+attributeId:
+  targets:
+  - COW
+  - PIG
+  - SHEEP
+  - etc...
+  chance: 0.1 + ({level} * 0.013)
+  amount: 1 * (1 + ({level} * 0.06))
+  levelThreshold: 0
+  type: ANIMAL_BREED_BONUS
 ```
 
 ## ANIMAL_BREED_EXPERIENCE
