@@ -199,10 +199,12 @@ attributeId:
 
 ## REDUCE_ANVIL_COST
 ### Description
-This attribute allows you to reduce the experience cost of combining items in an anvil. You can use the `amount` property to define the equation used to determine how many levels/experience should be taken off of the final combination cost.
+This attribute allows you to reduce the experience cost of combining items in an anvil. You can use the `amount` property to define the equation used to determine how many levels/experience should be taken off of the final combination cost. Amount should equate to a number between 0.0 and 1.0, inclusive. The resource and experience cost of completing the anvil interaction will be reduced by the result as a percentage - 0.7 would resolve to a 70% decrease in cost. You can also specify specific recipes which will be affected, as a whitelist, with the `targets` property. This attribute is guaranteed to activate.
 ### Definition Format
 ```YAML
 attributeId:
+  targets:
+  - '{*}'
   amount: 1 * (1 + ({level} * 0.06))
   levelThreshold: 0
   type: REDUCE_ANVIL_COST
